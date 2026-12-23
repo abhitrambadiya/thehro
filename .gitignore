@@ -1,0 +1,25 @@
+# Raw dataset (check IBM license before redistributing; document download in README)
+data/raw/
+
+# Generated local artifacts (rebuild with `python pipeline/run.py`)
+data/processed/
+*.db
+*.db-journal
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / Vite / Wrangler
+web/node_modules/
+web/dist/
+web/.wrangler/
+.wrangler/
+
+# OS / Editor
+.DS_Store
+*.log
+.env
+.env.*

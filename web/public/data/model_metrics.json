@@ -1,0 +1,707 @@
+{
+  "splitInfo": {
+    "seed": 42,
+    "testSize": 0.2,
+    "cvFolds": 5,
+    "trainRows": 5634,
+    "testRows": 1409,
+    "trainChurnRate": 0.2654,
+    "testChurnRate": 0.2654,
+    "retainedScoredCount": 5174,
+    "retainedOofCvCount": 4139,
+    "retainedTestHoldoutCount": 1035
+  },
+  "features": [
+    "Tenure Months",
+    "Monthly Charges",
+    "Partner",
+    "Dependents",
+    "Phone Service",
+    "Multiple Lines",
+    "Internet Service",
+    "Online Security",
+    "Online Backup",
+    "Device Protection",
+    "Tech Support",
+    "Streaming TV",
+    "Streaming Movies",
+    "Contract",
+    "Paperless Billing",
+    "Payment Method"
+  ],
+  "excludedFeatures": [
+    "CustomerID",
+    "Count",
+    "Country",
+    "State",
+    "City",
+    "Zip Code",
+    "Lat Long",
+    "Latitude",
+    "Longitude",
+    "Gender",
+    "Senior Citizen",
+    "Total Charges",
+    "Churn Label",
+    "Churn Value",
+    "Churn Score",
+    "CLTV",
+    "Churn Reason"
+  ],
+  "comparison": [
+    {
+      "id": "logistic_regression",
+      "name": "Logistic Regression (Shipped)",
+      "isShipped": true,
+      "cvRocAucMean": 0.8582,
+      "cvRocAucStd": 0.0125,
+      "cvPrAucMean": 0.6788,
+      "cvPrAucStd": 0.0199,
+      "cvBrierMean": 0.1302,
+      "cvBrierStd": 0.0056,
+      "test": {
+        "threshold": 0.5,
+        "rocAuc": 0.8465,
+        "prAuc": 0.6422,
+        "precision": 0.6444,
+        "recall": 0.5668,
+        "f1": 0.6031,
+        "accuracy": 0.802,
+        "brierScore": 0.1368,
+        "confusionMatrix": {
+          "tn": 918,
+          "fp": 117,
+          "fn": 162,
+          "tp": 212
+        },
+        "calibrationBins": [
+          {
+            "binLabel": "0\u201310%",
+            "binLow": 0.0,
+            "binHigh": 0.1,
+            "count": 564,
+            "meanPredicted": 0.0348,
+            "observedRate": 0.0426
+          },
+          {
+            "binLabel": "10\u201320%",
+            "binLow": 0.1,
+            "binHigh": 0.2,
+            "count": 181,
+            "meanPredicted": 0.1465,
+            "observedRate": 0.1657
+          },
+          {
+            "binLabel": "20\u201330%",
+            "binLow": 0.2,
+            "binHigh": 0.3,
+            "count": 144,
+            "meanPredicted": 0.2425,
+            "observedRate": 0.2847
+          },
+          {
+            "binLabel": "30\u201340%",
+            "binLow": 0.3,
+            "binHigh": 0.4,
+            "count": 88,
+            "meanPredicted": 0.3486,
+            "observedRate": 0.3523
+          },
+          {
+            "binLabel": "40\u201350%",
+            "binLow": 0.4,
+            "binHigh": 0.5,
+            "count": 103,
+            "meanPredicted": 0.4503,
+            "observedRate": 0.3495
+          },
+          {
+            "binLabel": "50\u201360%",
+            "binLow": 0.5,
+            "binHigh": 0.6,
+            "count": 92,
+            "meanPredicted": 0.5479,
+            "observedRate": 0.4891
+          },
+          {
+            "binLabel": "60\u201370%",
+            "binLow": 0.6,
+            "binHigh": 0.7,
+            "count": 116,
+            "meanPredicted": 0.6481,
+            "observedRate": 0.6638
+          },
+          {
+            "binLabel": "70\u201380%",
+            "binLow": 0.7,
+            "binHigh": 0.8,
+            "count": 93,
+            "meanPredicted": 0.7461,
+            "observedRate": 0.7312
+          },
+          {
+            "binLabel": "80\u201390%",
+            "binLow": 0.8,
+            "binHigh": 0.9,
+            "count": 28,
+            "meanPredicted": 0.8302,
+            "observedRate": 0.7857
+          },
+          {
+            "binLabel": "90\u2013100%",
+            "binLow": 0.9,
+            "binHigh": 1.0,
+            "count": 0,
+            "meanPredicted": null,
+            "observedRate": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "random_forest",
+      "name": "Random Forest",
+      "isShipped": false,
+      "cvRocAucMean": 0.8586,
+      "cvRocAucStd": 0.0078,
+      "cvPrAucMean": 0.6733,
+      "cvPrAucStd": 0.0194,
+      "cvBrierMean": 0.131,
+      "cvBrierStd": 0.0033,
+      "test": {
+        "threshold": 0.5,
+        "rocAuc": 0.8488,
+        "prAuc": 0.6544,
+        "precision": 0.6577,
+        "recall": 0.5241,
+        "f1": 0.5833,
+        "accuracy": 0.8013,
+        "brierScore": 0.1348,
+        "confusionMatrix": {
+          "tn": 933,
+          "fp": 102,
+          "fn": 178,
+          "tp": 196
+        },
+        "calibrationBins": [
+          {
+            "binLabel": "0\u201310%",
+            "binLow": 0.0,
+            "binHigh": 0.1,
+            "count": 508,
+            "meanPredicted": 0.0335,
+            "observedRate": 0.0295
+          },
+          {
+            "binLabel": "10\u201320%",
+            "binLow": 0.1,
+            "binHigh": 0.2,
+            "count": 207,
+            "meanPredicted": 0.1501,
+            "observedRate": 0.1401
+          },
+          {
+            "binLabel": "20\u201330%",
+            "binLow": 0.2,
+            "binHigh": 0.3,
+            "count": 165,
+            "meanPredicted": 0.2494,
+            "observedRate": 0.2909
+          },
+          {
+            "binLabel": "30\u201340%",
+            "binLow": 0.3,
+            "binHigh": 0.4,
+            "count": 115,
+            "meanPredicted": 0.3488,
+            "observedRate": 0.313
+          },
+          {
+            "binLabel": "40\u201350%",
+            "binLow": 0.4,
+            "binHigh": 0.5,
+            "count": 116,
+            "meanPredicted": 0.4559,
+            "observedRate": 0.431
+          },
+          {
+            "binLabel": "50\u201360%",
+            "binLow": 0.5,
+            "binHigh": 0.6,
+            "count": 109,
+            "meanPredicted": 0.5504,
+            "observedRate": 0.5229
+          },
+          {
+            "binLabel": "60\u201370%",
+            "binLow": 0.6,
+            "binHigh": 0.7,
+            "count": 81,
+            "meanPredicted": 0.6451,
+            "observedRate": 0.679
+          },
+          {
+            "binLabel": "70\u201380%",
+            "binLow": 0.7,
+            "binHigh": 0.8,
+            "count": 64,
+            "meanPredicted": 0.7532,
+            "observedRate": 0.7344
+          },
+          {
+            "binLabel": "80\u201390%",
+            "binLow": 0.8,
+            "binHigh": 0.9,
+            "count": 40,
+            "meanPredicted": 0.8455,
+            "observedRate": 0.825
+          },
+          {
+            "binLabel": "90\u2013100%",
+            "binLow": 0.9,
+            "binHigh": 1.0,
+            "count": 4,
+            "meanPredicted": 0.9151,
+            "observedRate": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "id": "hist_gradient_boosting",
+      "name": "Histogram Gradient Boosting",
+      "isShipped": false,
+      "cvRocAucMean": 0.8583,
+      "cvRocAucStd": 0.0081,
+      "cvPrAucMean": 0.6847,
+      "cvPrAucStd": 0.0186,
+      "cvBrierMean": 0.1314,
+      "cvBrierStd": 0.0042,
+      "test": {
+        "threshold": 0.5,
+        "rocAuc": 0.8496,
+        "prAuc": 0.6619,
+        "precision": 0.653,
+        "recall": 0.5535,
+        "f1": 0.5991,
+        "accuracy": 0.8034,
+        "brierScore": 0.1349,
+        "confusionMatrix": {
+          "tn": 925,
+          "fp": 110,
+          "fn": 167,
+          "tp": 207
+        },
+        "calibrationBins": [
+          {
+            "binLabel": "0\u201310%",
+            "binLow": 0.0,
+            "binHigh": 0.1,
+            "count": 577,
+            "meanPredicted": 0.0283,
+            "observedRate": 0.0416
+          },
+          {
+            "binLabel": "10\u201320%",
+            "binLow": 0.1,
+            "binHigh": 0.2,
+            "count": 176,
+            "meanPredicted": 0.1463,
+            "observedRate": 0.1591
+          },
+          {
+            "binLabel": "20\u201330%",
+            "binLow": 0.2,
+            "binHigh": 0.3,
+            "count": 132,
+            "meanPredicted": 0.2472,
+            "observedRate": 0.303
+          },
+          {
+            "binLabel": "30\u201340%",
+            "binLow": 0.3,
+            "binHigh": 0.4,
+            "count": 102,
+            "meanPredicted": 0.3521,
+            "observedRate": 0.3333
+          },
+          {
+            "binLabel": "40\u201350%",
+            "binLow": 0.4,
+            "binHigh": 0.5,
+            "count": 105,
+            "meanPredicted": 0.4487,
+            "observedRate": 0.3905
+          },
+          {
+            "binLabel": "50\u201360%",
+            "binLow": 0.5,
+            "binHigh": 0.6,
+            "count": 111,
+            "meanPredicted": 0.5473,
+            "observedRate": 0.5045
+          },
+          {
+            "binLabel": "60\u201370%",
+            "binLow": 0.6,
+            "binHigh": 0.7,
+            "count": 75,
+            "meanPredicted": 0.6494,
+            "observedRate": 0.6667
+          },
+          {
+            "binLabel": "70\u201380%",
+            "binLow": 0.7,
+            "binHigh": 0.8,
+            "count": 64,
+            "meanPredicted": 0.7472,
+            "observedRate": 0.75
+          },
+          {
+            "binLabel": "80\u201390%",
+            "binLow": 0.8,
+            "binHigh": 0.9,
+            "count": 35,
+            "meanPredicted": 0.8519,
+            "observedRate": 0.7429
+          },
+          {
+            "binLabel": "90\u2013100%",
+            "binLow": 0.9,
+            "binHigh": 1.0,
+            "count": 32,
+            "meanPredicted": 0.9176,
+            "observedRate": 0.8438
+          }
+        ]
+      }
+    }
+  ],
+  "drivers": [
+    {
+      "feature": "Dependents",
+      "category": "Yes",
+      "reference": "No",
+      "coef": -1.6326,
+      "oddsRatio": 0.1954,
+      "direction": "lower_churn",
+      "unitNote": "vs. No",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "Yes is associated with 80% lower odds of churn (0.20x) compared with No, holding other listed features constant."
+    },
+    {
+      "feature": "Contract",
+      "category": "Two year",
+      "reference": "Month-to-month",
+      "coef": -1.2804,
+      "oddsRatio": 0.2779,
+      "direction": "lower_churn",
+      "unitNote": "vs. Month-to-month",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "Two year is associated with 72% lower odds of churn (0.28x) compared with Month-to-month, holding other listed features constant."
+    },
+    {
+      "feature": "Internet Service",
+      "category": "Fiber optic",
+      "reference": "DSL",
+      "coef": 1.096,
+      "oddsRatio": 2.992,
+      "direction": "higher_churn",
+      "unitNote": "vs. DSL",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "Fiber optic is associated with 2.99x the odds of churn compared with DSL, holding other listed features constant."
+    },
+    {
+      "feature": "Tenure Months",
+      "category": "Numeric (+1 SD)",
+      "reference": "Mean (32.5)",
+      "coef": -0.8268,
+      "oddsRatio": 0.4374,
+      "direction": "lower_churn",
+      "unitNote": "Per +1 SD (+24.6 months)",
+      "altStepLabel": "per +12 months",
+      "altStepOddsRatio": 0.6677,
+      "summary": "Each additional 12 months of tenure is associated with 33% lower odds of churn, holding other listed features constant."
+    },
+    {
+      "feature": "Contract",
+      "category": "One year",
+      "reference": "Month-to-month",
+      "coef": -0.7351,
+      "oddsRatio": 0.4795,
+      "direction": "lower_churn",
+      "unitNote": "vs. Month-to-month",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "One year is associated with 52% lower odds of churn (0.48x) compared with Month-to-month, holding other listed features constant."
+    },
+    {
+      "feature": "Phone Service",
+      "category": "Yes",
+      "reference": "No",
+      "coef": -0.4923,
+      "oddsRatio": 0.6112,
+      "direction": "lower_churn",
+      "unitNote": "vs. No",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "Yes is associated with 39% lower odds of churn (0.61x) compared with No, holding other listed features constant."
+    },
+    {
+      "feature": "Multiple Lines",
+      "category": "Yes",
+      "reference": "No",
+      "coef": 0.3919,
+      "oddsRatio": 1.4798,
+      "direction": "higher_churn",
+      "unitNote": "vs. No",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "Yes is associated with 1.48x the odds of churn compared with No, holding other listed features constant."
+    },
+    {
+      "feature": "Streaming TV",
+      "category": "Yes",
+      "reference": "No",
+      "coef": 0.3862,
+      "oddsRatio": 1.4714,
+      "direction": "higher_churn",
+      "unitNote": "vs. No",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "Yes is associated with 1.47x the odds of churn compared with No, holding other listed features constant."
+    },
+    {
+      "feature": "Payment Method",
+      "category": "Electronic check",
+      "reference": "Bank transfer (automatic)",
+      "coef": 0.3721,
+      "oddsRatio": 1.4507,
+      "direction": "higher_churn",
+      "unitNote": "vs. Bank transfer (automatic)",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "Electronic check is associated with 1.45x the odds of churn compared with Bank transfer (automatic), holding other listed features constant."
+    },
+    {
+      "feature": "Streaming Movies",
+      "category": "Yes",
+      "reference": "No",
+      "coef": 0.3625,
+      "oddsRatio": 1.4369,
+      "direction": "higher_churn",
+      "unitNote": "vs. No",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "Yes is associated with 1.44x the odds of churn compared with No, holding other listed features constant."
+    },
+    {
+      "feature": "Paperless Billing",
+      "category": "Yes",
+      "reference": "No",
+      "coef": 0.3546,
+      "oddsRatio": 1.4256,
+      "direction": "higher_churn",
+      "unitNote": "vs. No",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "Yes is associated with 1.43x the odds of churn compared with No, holding other listed features constant."
+    },
+    {
+      "feature": "Online Security",
+      "category": "Yes",
+      "reference": "No",
+      "coef": -0.3267,
+      "oddsRatio": 0.7213,
+      "direction": "lower_churn",
+      "unitNote": "vs. No",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "Yes is associated with 28% lower odds of churn (0.72x) compared with No, holding other listed features constant."
+    },
+    {
+      "feature": "Tech Support",
+      "category": "Yes",
+      "reference": "No",
+      "coef": -0.296,
+      "oddsRatio": 0.7438,
+      "direction": "lower_churn",
+      "unitNote": "vs. No",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "Yes is associated with 26% lower odds of churn (0.74x) compared with No, holding other listed features constant."
+    },
+    {
+      "feature": "Monthly Charges",
+      "category": "Numeric (+1 SD)",
+      "reference": "Mean (64.9)",
+      "coef": -0.2893,
+      "oddsRatio": 0.7488,
+      "direction": "lower_churn",
+      "unitNote": "Per +1 SD (+$30.14/mo)",
+      "altStepLabel": "per +$10/mo",
+      "altStepOddsRatio": 0.9085,
+      "summary": "Each additional $10 in monthly charges is associated with 9% lower odds of churn, holding other service flags constant (note: overlaps strongly with service mix)."
+    },
+    {
+      "feature": "Partner",
+      "category": "Yes",
+      "reference": "No",
+      "coef": 0.2852,
+      "oddsRatio": 1.3301,
+      "direction": "higher_churn",
+      "unitNote": "vs. No",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "Yes is associated with 1.33x the odds of churn compared with No, holding other listed features constant."
+    },
+    {
+      "feature": "Multiple Lines",
+      "category": "No phone service",
+      "reference": "No",
+      "coef": -0.2047,
+      "oddsRatio": 0.8149,
+      "direction": "lower_churn",
+      "unitNote": "vs. No",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "No phone service is associated with 19% lower odds of churn (0.81x) compared with No, holding other listed features constant."
+    },
+    {
+      "feature": "Internet Service",
+      "category": "No",
+      "reference": "DSL",
+      "coef": -0.1463,
+      "oddsRatio": 0.8639,
+      "direction": "lower_churn",
+      "unitNote": "vs. DSL",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "No is associated with 14% lower odds of churn (0.86x) compared with DSL, holding other listed features constant."
+    },
+    {
+      "feature": "Online Security",
+      "category": "No internet service",
+      "reference": "No",
+      "coef": -0.1463,
+      "oddsRatio": 0.8639,
+      "direction": "lower_churn",
+      "unitNote": "vs. No",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "No internet service is associated with 14% lower odds of churn (0.86x) compared with No, holding other listed features constant."
+    },
+    {
+      "feature": "Online Backup",
+      "category": "No internet service",
+      "reference": "No",
+      "coef": -0.1463,
+      "oddsRatio": 0.8639,
+      "direction": "lower_churn",
+      "unitNote": "vs. No",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "No internet service is associated with 14% lower odds of churn (0.86x) compared with No, holding other listed features constant."
+    },
+    {
+      "feature": "Device Protection",
+      "category": "No internet service",
+      "reference": "No",
+      "coef": -0.1463,
+      "oddsRatio": 0.8639,
+      "direction": "lower_churn",
+      "unitNote": "vs. No",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "No internet service is associated with 14% lower odds of churn (0.86x) compared with No, holding other listed features constant."
+    },
+    {
+      "feature": "Tech Support",
+      "category": "No internet service",
+      "reference": "No",
+      "coef": -0.1463,
+      "oddsRatio": 0.8639,
+      "direction": "lower_churn",
+      "unitNote": "vs. No",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "No internet service is associated with 14% lower odds of churn (0.86x) compared with No, holding other listed features constant."
+    },
+    {
+      "feature": "Streaming TV",
+      "category": "No internet service",
+      "reference": "No",
+      "coef": -0.1463,
+      "oddsRatio": 0.8639,
+      "direction": "lower_churn",
+      "unitNote": "vs. No",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "No internet service is associated with 14% lower odds of churn (0.86x) compared with No, holding other listed features constant."
+    },
+    {
+      "feature": "Streaming Movies",
+      "category": "No internet service",
+      "reference": "No",
+      "coef": -0.1463,
+      "oddsRatio": 0.8639,
+      "direction": "lower_churn",
+      "unitNote": "vs. No",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "No internet service is associated with 14% lower odds of churn (0.86x) compared with No, holding other listed features constant."
+    },
+    {
+      "feature": "Payment Method",
+      "category": "Mailed check",
+      "reference": "Bank transfer (automatic)",
+      "coef": 0.0983,
+      "oddsRatio": 1.1033,
+      "direction": "higher_churn",
+      "unitNote": "vs. Bank transfer (automatic)",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "Mailed check is associated with 1.10x the odds of churn compared with Bank transfer (automatic), holding other listed features constant."
+    },
+    {
+      "feature": "Online Backup",
+      "category": "Yes",
+      "reference": "No",
+      "coef": -0.0617,
+      "oddsRatio": 0.9402,
+      "direction": "lower_churn",
+      "unitNote": "vs. No",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "Yes is associated with 6% lower odds of churn (0.94x) compared with No, holding other listed features constant."
+    },
+    {
+      "feature": "Payment Method",
+      "category": "Credit card (automatic)",
+      "reference": "Bank transfer (automatic)",
+      "coef": -0.0538,
+      "oddsRatio": 0.9476,
+      "direction": "lower_churn",
+      "unitNote": "vs. Bank transfer (automatic)",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "Credit card (automatic) is associated with 5% lower odds of churn (0.95x) compared with Bank transfer (automatic), holding other listed features constant."
+    },
+    {
+      "feature": "Device Protection",
+      "category": "Yes",
+      "reference": "No",
+      "coef": 0.028,
+      "oddsRatio": 1.0284,
+      "direction": "higher_churn",
+      "unitNote": "vs. No",
+      "altStepLabel": null,
+      "altStepOddsRatio": null,
+      "summary": "Yes is associated with 1.03x the odds of churn compared with No, holding other listed features constant."
+    }
+  ],
+  "encodedFeatureCount": 27
+}

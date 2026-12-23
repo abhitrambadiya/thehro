@@ -1,0 +1,673 @@
+{
+  "queries": [
+    {
+      "id": "01_churn_by_contract",
+      "filename": "01_churn_by_contract.sql",
+      "title": "Churn by contract type",
+      "question": "Which contract types have the highest churn rate?",
+      "sql": "-- 01_churn_by_contract.sql\n-- Purpose: Measure customer count, churners, and churn rate by contract type.\n-- Note: Associations only, not proof of causation.\n\nSELECT\n    contract,\n    COUNT(*) AS customer_count,\n    SUM(churn_value) AS churned_customers,\n    ROUND(100.0 * AVG(churn_value), 2) AS churn_rate_pct\nFROM customers\nGROUP BY contract\nORDER BY churn_rate_pct DESC;",
+      "columns": [
+        "contract",
+        "customer_count",
+        "churned_customers",
+        "churn_rate_pct"
+      ],
+      "rows": [
+        {
+          "contract": "Month-to-month",
+          "customer_count": 3875,
+          "churned_customers": 1655,
+          "churn_rate_pct": 42.71
+        },
+        {
+          "contract": "One year",
+          "customer_count": 1473,
+          "churned_customers": 166,
+          "churn_rate_pct": 11.27
+        },
+        {
+          "contract": "Two year",
+          "customer_count": 1695,
+          "churned_customers": 48,
+          "churn_rate_pct": 2.83
+        }
+      ]
+    },
+    {
+      "id": "02_churn_by_tenure_band",
+      "filename": "02_churn_by_tenure_band.sql",
+      "title": "Churn by tenure band",
+      "question": "When in their tenure do customers leave? (CASE bands)",
+      "sql": "-- 02_churn_by_tenure_band.sql\n-- Purpose: Group customers into tenure bands (0-12, 13-24, 25-48, 49-72 months)\n--          using CASE to see when in their tenure subscribers leave.\n--          Also reports each band's share of all customers and share of churners.\n\nWITH banded AS (\n    SELECT\n        CASE\n            WHEN tenure_months BETWEEN 0 AND 12 THEN '0-12 months'\n            WHEN tenure_months BETWEEN 13 AND 24 THEN '13-24 months'\n            WHEN tenure_months BETWEEN 25 AND 48 THEN '25-48 months'\n            ELSE '49-72 months'\n        END AS tenure_band,\n        CASE\n            WHEN tenure_months BETWEEN 0 AND 12 THEN 1\n            WHEN tenure_months BETWEEN 13 AND 24 THEN 2\n            WHEN tenure_months BETWEEN 25 AND 48 THEN 3\n            ELSE 4\n        END AS band_order,\n        churn_value\n    FROM customers\n)\nSELECT\n    tenure_band,\n    COUNT(*) AS customer_count,\n    ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS share_of_customers_pct,\n    SUM(churn_value) AS churned_customers,\n    ROUND(100.0 * SUM(churn_value) / SUM(SUM(churn_value)) OVER (), 2) AS share_of_churners_pct,\n    ROUND(100.0 * AVG(churn_value), 2) AS churn_rate_pct\nFROM banded\nGROUP BY tenure_band, band_order\nORDER BY band_order;",
+      "columns": [
+        "tenure_band",
+        "customer_count",
+        "share_of_customers_pct",
+        "churned_customers",
+        "share_of_churners_pct",
+        "churn_rate_pct"
+      ],
+      "rows": [
+        {
+          "tenure_band": "0-12 months",
+          "customer_count": 2186,
+          "share_of_customers_pct": 31.04,
+          "churned_customers": 1037,
+          "share_of_churners_pct": 55.48,
+          "churn_rate_pct": 47.44
+        },
+        {
+          "tenure_band": "13-24 months",
+          "customer_count": 1024,
+          "share_of_customers_pct": 14.54,
+          "churned_customers": 294,
+          "share_of_churners_pct": 15.73,
+          "churn_rate_pct": 28.71
+        },
+        {
+          "tenure_band": "25-48 months",
+          "customer_count": 1594,
+          "share_of_customers_pct": 22.63,
+          "churned_customers": 325,
+          "share_of_churners_pct": 17.39,
+          "churn_rate_pct": 20.39
+        },
+        {
+          "tenure_band": "49-72 months",
+          "customer_count": 2239,
+          "share_of_customers_pct": 31.79,
+          "churned_customers": 213,
+          "share_of_churners_pct": 11.4,
+          "churn_rate_pct": 9.51
+        }
+      ]
+    },
+    {
+      "id": "03_churn_by_internet_tech_support",
+      "filename": "03_churn_by_internet_tech_support.sql",
+      "title": "Internet service and tech support",
+      "question": "How does churn vary across internet type and tech support status?",
+      "sql": "-- 03_churn_by_internet_tech_support.sql\n-- Purpose: Compare churn rate across Internet Service and Tech Support status.\n-- Note: Tech Support is 'No internet service' when internet_service = 'No'.\n\nSELECT\n    internet_service,\n    tech_support,\n    COUNT(*) AS customer_count,\n    SUM(churn_value) AS churned_customers,\n    ROUND(100.0 * AVG(churn_value), 2) AS churn_rate_pct,\n    ROUND(AVG(monthly_charges), 2) AS avg_monthly_charges\nFROM customers\nGROUP BY internet_service, tech_support\nORDER BY churn_rate_pct DESC;",
+      "columns": [
+        "internet_service",
+        "tech_support",
+        "customer_count",
+        "churned_customers",
+        "churn_rate_pct",
+        "avg_monthly_charges"
+      ],
+      "rows": [
+        {
+          "internet_service": "Fiber optic",
+          "tech_support": "No",
+          "customer_count": 2230,
+          "churned_customers": 1101,
+          "churn_rate_pct": 49.37,
+          "avg_monthly_charges": 87.74
+        },
+        {
+          "internet_service": "DSL",
+          "tech_support": "No",
+          "customer_count": 1243,
+          "churned_customers": 345,
+          "churn_rate_pct": 27.76,
+          "avg_monthly_charges": 50.98
+        },
+        {
+          "internet_service": "Fiber optic",
+          "tech_support": "Yes",
+          "customer_count": 866,
+          "churned_customers": 196,
+          "churn_rate_pct": 22.63,
+          "avg_monthly_charges": 101.18
+        },
+        {
+          "internet_service": "DSL",
+          "tech_support": "Yes",
+          "customer_count": 1178,
+          "churned_customers": 114,
+          "churn_rate_pct": 9.68,
+          "avg_monthly_charges": 65.61
+        },
+        {
+          "internet_service": "No",
+          "tech_support": "No internet service",
+          "customer_count": 1526,
+          "churned_customers": 113,
+          "churn_rate_pct": 7.4,
+          "avg_monthly_charges": 21.08
+        }
+      ]
+    },
+    {
+      "id": "04_churn_by_payment_method",
+      "filename": "04_churn_by_payment_method.sql",
+      "title": "Churn by payment method",
+      "question": "Which payment methods are associated with higher churn?",
+      "sql": "-- 04_churn_by_payment_method.sql\n-- Purpose: Compare churn rate, counts, and average monthly bill by payment method.\n\nSELECT\n    payment_method,\n    COUNT(*) AS customer_count,\n    SUM(churn_value) AS churned_customers,\n    ROUND(100.0 * AVG(churn_value), 2) AS churn_rate_pct,\n    ROUND(AVG(monthly_charges), 2) AS avg_monthly_charges\nFROM customers\nGROUP BY payment_method\nORDER BY churn_rate_pct DESC;",
+      "columns": [
+        "payment_method",
+        "customer_count",
+        "churned_customers",
+        "churn_rate_pct",
+        "avg_monthly_charges"
+      ],
+      "rows": [
+        {
+          "payment_method": "Electronic check",
+          "customer_count": 2365,
+          "churned_customers": 1071,
+          "churn_rate_pct": 45.29,
+          "avg_monthly_charges": 76.26
+        },
+        {
+          "payment_method": "Mailed check",
+          "customer_count": 1612,
+          "churned_customers": 308,
+          "churn_rate_pct": 19.11,
+          "avg_monthly_charges": 43.92
+        },
+        {
+          "payment_method": "Bank transfer (automatic)",
+          "customer_count": 1544,
+          "churned_customers": 258,
+          "churn_rate_pct": 16.71,
+          "avg_monthly_charges": 67.19
+        },
+        {
+          "payment_method": "Credit card (automatic)",
+          "customer_count": 1522,
+          "churned_customers": 232,
+          "churn_rate_pct": 15.24,
+          "avg_monthly_charges": 66.51
+        }
+      ]
+    },
+    {
+      "id": "05_revenue_lost_by_contract",
+      "filename": "05_revenue_lost_by_contract.sql",
+      "title": "Monthly revenue lost by contract",
+      "question": "Where is lost monthly recurring revenue concentrated?",
+      "sql": "-- 05_revenue_lost_by_contract.sql\n-- Purpose: Measure monthly recurring revenue lost from churned subscribers\n--          and each contract's share of total lost monthly charges.\n\nSELECT\n    contract,\n    COUNT(*) AS customer_count,\n    SUM(churn_value) AS churned_customers,\n    ROUND(SUM(monthly_charges), 2) AS total_monthly_charges,\n    ROUND(SUM(CASE WHEN churn_value = 1 THEN monthly_charges ELSE 0 END), 2) AS lost_monthly_charges,\n    ROUND(\n        100.0 * SUM(CASE WHEN churn_value = 1 THEN monthly_charges ELSE 0 END)\n        / SUM(SUM(CASE WHEN churn_value = 1 THEN monthly_charges ELSE 0 END)) OVER (),\n        2\n    ) AS share_of_lost_revenue_pct\nFROM customers\nGROUP BY contract\nORDER BY lost_monthly_charges DESC;",
+      "columns": [
+        "contract",
+        "customer_count",
+        "churned_customers",
+        "total_monthly_charges",
+        "lost_monthly_charges",
+        "share_of_lost_revenue_pct"
+      ],
+      "rows": [
+        {
+          "contract": "Month-to-month",
+          "customer_count": 3875,
+          "churned_customers": 1655,
+          "total_monthly_charges": 257294.15,
+          "lost_monthly_charges": 120847.1,
+          "share_of_lost_revenue_pct": 86.86
+        },
+        {
+          "contract": "One year",
+          "customer_count": 1473,
+          "churned_customers": 166,
+          "total_monthly_charges": 95816.6,
+          "lost_monthly_charges": 14118.45,
+          "share_of_lost_revenue_pct": 10.15
+        },
+        {
+          "contract": "Two year",
+          "customer_count": 1695,
+          "churned_customers": 48,
+          "total_monthly_charges": 103005.85,
+          "lost_monthly_charges": 4165.3,
+          "share_of_lost_revenue_pct": 2.99
+        }
+      ]
+    },
+    {
+      "id": "06_top_10_churn_reasons",
+      "filename": "06_top_10_churn_reasons.sql",
+      "title": "Top 10 churn reasons",
+      "question": "Which specific reasons account for most churners? (Window function)",
+      "sql": "-- 06_top_10_churn_reasons.sql\n-- Purpose: List the 10 most frequently cited churn reasons and each reason's\n--          share of all churned customers using a SQL window function.\n\nSELECT\n    churn_reason,\n    COUNT(*) AS churned_customers,\n    ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS share_of_churners_pct,\n    ROUND(\n        100.0 * SUM(COUNT(*)) OVER (ORDER BY COUNT(*) DESC, churn_reason)\n        / SUM(COUNT(*)) OVER (),\n        2\n    ) AS cumulative_share_pct\nFROM customers\nWHERE churn_value = 1\n  AND churn_reason IS NOT NULL\nGROUP BY churn_reason\nORDER BY churned_customers DESC, churn_reason\nLIMIT 10;",
+      "columns": [
+        "churn_reason",
+        "churned_customers",
+        "share_of_churners_pct",
+        "cumulative_share_pct"
+      ],
+      "rows": [
+        {
+          "churn_reason": "Attitude of support person",
+          "churned_customers": 192,
+          "share_of_churners_pct": 10.27,
+          "cumulative_share_pct": 10.27
+        },
+        {
+          "churn_reason": "Competitor offered higher download speeds",
+          "churned_customers": 189,
+          "share_of_churners_pct": 10.11,
+          "cumulative_share_pct": 20.39
+        },
+        {
+          "churn_reason": "Competitor offered more data",
+          "churned_customers": 162,
+          "share_of_churners_pct": 8.67,
+          "cumulative_share_pct": 29.05
+        },
+        {
+          "churn_reason": "Don't know",
+          "churned_customers": 154,
+          "share_of_churners_pct": 8.24,
+          "cumulative_share_pct": 37.29
+        },
+        {
+          "churn_reason": "Competitor made better offer",
+          "churned_customers": 140,
+          "share_of_churners_pct": 7.49,
+          "cumulative_share_pct": 44.78
+        },
+        {
+          "churn_reason": "Attitude of service provider",
+          "churned_customers": 135,
+          "share_of_churners_pct": 7.22,
+          "cumulative_share_pct": 52.01
+        },
+        {
+          "churn_reason": "Competitor had better devices",
+          "churned_customers": 130,
+          "share_of_churners_pct": 6.96,
+          "cumulative_share_pct": 58.96
+        },
+        {
+          "churn_reason": "Network reliability",
+          "churned_customers": 103,
+          "share_of_churners_pct": 5.51,
+          "cumulative_share_pct": 64.47
+        },
+        {
+          "churn_reason": "Product dissatisfaction",
+          "churned_customers": 102,
+          "share_of_churners_pct": 5.46,
+          "cumulative_share_pct": 69.93
+        },
+        {
+          "churn_reason": "Price too high",
+          "churned_customers": 98,
+          "share_of_churners_pct": 5.24,
+          "cumulative_share_pct": 75.17
+        }
+      ]
+    },
+    {
+      "id": "07_churn_reason_groups",
+      "filename": "07_churn_reason_groups.sql",
+      "title": "Churn reasons by group",
+      "question": "How do reasons group into Competitor, Service/Support, Price, and Other?",
+      "sql": "-- 07_churn_reason_groups.sql\n-- Purpose: Roll up the 20 raw churn reasons into four explicit groups\n--          (Competitor, Service or Support, Price, Other) via churn_reason_map.\n-- Borderline note: 'Lack of affordable download/upload speed' (44 rows) is\n--          mapped to Price because 'affordable' frames it as value/pricing.\n\nSELECT\n    m.reason_group,\n    COUNT(*) AS churned_customers,\n    ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS share_of_churners_pct,\n    ROUND(SUM(c.monthly_charges), 2) AS lost_monthly_charges\nFROM customers c\nINNER JOIN churn_reason_map m\n    ON c.churn_reason = m.churn_reason\nWHERE c.churn_value = 1\nGROUP BY m.reason_group\nORDER BY churned_customers DESC;",
+      "columns": [
+        "reason_group",
+        "churned_customers",
+        "share_of_churners_pct",
+        "lost_monthly_charges"
+      ],
+      "rows": [
+        {
+          "reason_group": "Service or Support",
+          "churned_customers": 792,
+          "share_of_churners_pct": 42.38,
+          "lost_monthly_charges": 58314.45
+        },
+        {
+          "reason_group": "Competitor",
+          "churned_customers": 621,
+          "share_of_churners_pct": 33.23,
+          "lost_monthly_charges": 46600.8
+        },
+        {
+          "reason_group": "Price",
+          "churned_customers": 243,
+          "share_of_churners_pct": 13.0,
+          "lost_monthly_charges": 18574.9
+        },
+        {
+          "reason_group": "Other",
+          "churned_customers": 213,
+          "share_of_churners_pct": 11.4,
+          "lost_monthly_charges": 15640.7
+        }
+      ]
+    },
+    {
+      "id": "08_highest_churn_segments",
+      "filename": "08_highest_churn_segments.sql",
+      "title": "Highest-churn segments (n >= 100)",
+      "question": "Which contract x internet x tenure segments rank highest? (CTE + RANK)",
+      "sql": "-- 08_highest_churn_segments.sql\n-- Purpose: Rank contract x internet service x tenure band segments with at least\n--          100 customers by churn rate using a CTE and RANK().\n\nWITH segment_stats AS (\n    SELECT\n        contract,\n        internet_service,\n        CASE\n            WHEN tenure_months BETWEEN 0 AND 12 THEN '0-12 months'\n            WHEN tenure_months BETWEEN 13 AND 24 THEN '13-24 months'\n            WHEN tenure_months BETWEEN 25 AND 48 THEN '25-48 months'\n            ELSE '49-72 months'\n        END AS tenure_band,\n        COUNT(*) AS customer_count,\n        SUM(churn_value) AS churned_customers,\n        ROUND(100.0 * AVG(churn_value), 2) AS churn_rate_pct,\n        ROUND(SUM(CASE WHEN churn_value = 1 THEN monthly_charges ELSE 0 END), 2) AS lost_monthly_charges\n    FROM customers\n    GROUP BY contract, internet_service, tenure_band\n    HAVING COUNT(*) >= 100\n)\nSELECT\n    RANK() OVER (ORDER BY churn_rate_pct DESC, churned_customers DESC) AS churn_rank,\n    contract,\n    internet_service,\n    tenure_band,\n    customer_count,\n    churned_customers,\n    churn_rate_pct,\n    lost_monthly_charges\nFROM segment_stats\nORDER BY churn_rank, customer_count DESC;",
+      "columns": [
+        "churn_rank",
+        "contract",
+        "internet_service",
+        "tenure_band",
+        "customer_count",
+        "churned_customers",
+        "churn_rate_pct",
+        "lost_monthly_charges"
+      ],
+      "rows": [
+        {
+          "churn_rank": 1,
+          "contract": "Month-to-month",
+          "internet_service": "Fiber optic",
+          "tenure_band": "0-12 months",
+          "customer_count": 916,
+          "churned_customers": 643,
+          "churn_rate_pct": 70.2,
+          "lost_monthly_charges": 53178.3
+        },
+        {
+          "churn_rank": 2,
+          "contract": "Month-to-month",
+          "internet_service": "Fiber optic",
+          "tenure_band": "13-24 months",
+          "customer_count": 425,
+          "churned_customers": 215,
+          "churn_rate_pct": 50.59,
+          "lost_monthly_charges": 19046.9
+        },
+        {
+          "churn_rank": 3,
+          "contract": "Month-to-month",
+          "internet_service": "Fiber optic",
+          "tenure_band": "25-48 months",
+          "customer_count": 521,
+          "churned_customers": 226,
+          "churn_rate_pct": 43.38,
+          "lost_monthly_charges": 20762.05
+        },
+        {
+          "churn_rank": 4,
+          "contract": "Month-to-month",
+          "internet_service": "DSL",
+          "tenure_band": "0-12 months",
+          "customer_count": 690,
+          "churned_customers": 293,
+          "churn_rate_pct": 42.46,
+          "lost_monthly_charges": 13351.9
+        },
+        {
+          "churn_rank": 5,
+          "contract": "Month-to-month",
+          "internet_service": "Fiber optic",
+          "tenure_band": "49-72 months",
+          "customer_count": 266,
+          "churned_customers": 78,
+          "churn_rate_pct": 29.32,
+          "lost_monthly_charges": 7494.75
+        },
+        {
+          "churn_rank": 6,
+          "contract": "Month-to-month",
+          "internet_service": "DSL",
+          "tenure_band": "13-24 months",
+          "customer_count": 232,
+          "churned_customers": 55,
+          "churn_rate_pct": 23.71,
+          "lost_monthly_charges": 2765.4
+        },
+        {
+          "churn_rank": 7,
+          "contract": "Month-to-month",
+          "internet_service": "No",
+          "tenure_band": "0-12 months",
+          "customer_count": 388,
+          "churned_customers": 88,
+          "churn_rate_pct": 22.68,
+          "lost_monthly_charges": 1771.25
+        },
+        {
+          "churn_rank": 8,
+          "contract": "One year",
+          "internet_service": "Fiber optic",
+          "tenure_band": "25-48 months",
+          "customer_count": 154,
+          "churned_customers": 31,
+          "churn_rate_pct": 20.13,
+          "lost_monthly_charges": 3039.1
+        },
+        {
+          "churn_rank": 9,
+          "contract": "One year",
+          "internet_service": "Fiber optic",
+          "tenure_band": "49-72 months",
+          "customer_count": 355,
+          "churned_customers": 67,
+          "churn_rate_pct": 18.87,
+          "lost_monthly_charges": 6926.2
+        },
+        {
+          "churn_rank": 10,
+          "contract": "Month-to-month",
+          "internet_service": "DSL",
+          "tenure_band": "25-48 months",
+          "customer_count": 227,
+          "churned_customers": 36,
+          "churn_rate_pct": 15.86,
+          "lost_monthly_charges": 1755.75
+        },
+        {
+          "churn_rank": 11,
+          "contract": "One year",
+          "internet_service": "DSL",
+          "tenure_band": "25-48 months",
+          "customer_count": 241,
+          "churned_customers": 22,
+          "churn_rate_pct": 9.13,
+          "lost_monthly_charges": 1436.55
+        },
+        {
+          "churn_rank": 12,
+          "contract": "Two year",
+          "internet_service": "Fiber optic",
+          "tenure_band": "49-72 months",
+          "customer_count": 393,
+          "churned_customers": 28,
+          "churn_rate_pct": 7.12,
+          "lost_monthly_charges": 2965.55
+        },
+        {
+          "churn_rank": 13,
+          "contract": "One year",
+          "internet_service": "DSL",
+          "tenure_band": "49-72 months",
+          "customer_count": 208,
+          "churned_customers": 13,
+          "churn_rate_pct": 6.25,
+          "lost_monthly_charges": 871.05
+        },
+        {
+          "churn_rank": 14,
+          "contract": "Two year",
+          "internet_service": "DSL",
+          "tenure_band": "49-72 months",
+          "customer_count": 506,
+          "churned_customers": 11,
+          "churn_rate_pct": 2.17,
+          "lost_monthly_charges": 751.35
+        },
+        {
+          "churn_rank": 15,
+          "contract": "One year",
+          "internet_service": "No",
+          "tenure_band": "25-48 months",
+          "customer_count": 123,
+          "churned_customers": 2,
+          "churn_rate_pct": 1.63,
+          "lost_monthly_charges": 45.7
+        },
+        {
+          "churn_rank": 16,
+          "contract": "Two year",
+          "internet_service": "No",
+          "tenure_band": "25-48 months",
+          "customer_count": 160,
+          "churned_customers": 2,
+          "churn_rate_pct": 1.25,
+          "lost_monthly_charges": 49.25
+        },
+        {
+          "churn_rank": 17,
+          "contract": "Two year",
+          "internet_service": "No",
+          "tenure_band": "49-72 months",
+          "customer_count": 364,
+          "churned_customers": 3,
+          "churn_rate_pct": 0.82,
+          "lost_monthly_charges": 64.25
+        }
+      ]
+    }
+  ],
+  "reasonMapping": [
+    {
+      "churnReason": "Competitor offered higher download speeds",
+      "reasonGroup": "Competitor",
+      "note": "Direct competitor advantage",
+      "churnedCustomers": 189,
+      "shareOfChurnersPct": 10.11
+    },
+    {
+      "churnReason": "Competitor offered more data",
+      "reasonGroup": "Competitor",
+      "note": "Direct competitor advantage",
+      "churnedCustomers": 162,
+      "shareOfChurnersPct": 8.67
+    },
+    {
+      "churnReason": "Competitor made better offer",
+      "reasonGroup": "Competitor",
+      "note": "Direct competitor advantage",
+      "churnedCustomers": 140,
+      "shareOfChurnersPct": 7.49
+    },
+    {
+      "churnReason": "Competitor had better devices",
+      "reasonGroup": "Competitor",
+      "note": "Direct competitor advantage",
+      "churnedCustomers": 130,
+      "shareOfChurnersPct": 6.96
+    },
+    {
+      "churnReason": "Don't know",
+      "reasonGroup": "Other",
+      "note": "Unspecified reason",
+      "churnedCustomers": 154,
+      "shareOfChurnersPct": 8.24
+    },
+    {
+      "churnReason": "Moved",
+      "reasonGroup": "Other",
+      "note": "Relocation (mostly non-addressable)",
+      "churnedCustomers": 53,
+      "shareOfChurnersPct": 2.84
+    },
+    {
+      "churnReason": "Deceased",
+      "reasonGroup": "Other",
+      "note": "Subscriber passed away (non-addressable)",
+      "churnedCustomers": 6,
+      "shareOfChurnersPct": 0.32
+    },
+    {
+      "churnReason": "Price too high",
+      "reasonGroup": "Price",
+      "note": "Base pricing complaint",
+      "churnedCustomers": 98,
+      "shareOfChurnersPct": 5.24
+    },
+    {
+      "churnReason": "Extra data charges",
+      "reasonGroup": "Price",
+      "note": "Usage or overage charge",
+      "churnedCustomers": 57,
+      "shareOfChurnersPct": 3.05
+    },
+    {
+      "churnReason": "Lack of affordable download/upload speed",
+      "reasonGroup": "Price",
+      "note": "Borderline (price vs. speed); mapped to Price because 'affordable' frames it as value/pricing",
+      "churnedCustomers": 44,
+      "shareOfChurnersPct": 2.35
+    },
+    {
+      "churnReason": "Long distance charges",
+      "reasonGroup": "Price",
+      "note": "Usage charge",
+      "churnedCustomers": 44,
+      "shareOfChurnersPct": 2.35
+    },
+    {
+      "churnReason": "Attitude of support person",
+      "reasonGroup": "Service or Support",
+      "note": "Support interaction quality",
+      "churnedCustomers": 192,
+      "shareOfChurnersPct": 10.27
+    },
+    {
+      "churnReason": "Attitude of service provider",
+      "reasonGroup": "Service or Support",
+      "note": "Provider attitude",
+      "churnedCustomers": 135,
+      "shareOfChurnersPct": 7.22
+    },
+    {
+      "churnReason": "Network reliability",
+      "reasonGroup": "Service or Support",
+      "note": "Service quality and uptime",
+      "churnedCustomers": 103,
+      "shareOfChurnersPct": 5.51
+    },
+    {
+      "churnReason": "Product dissatisfaction",
+      "reasonGroup": "Service or Support",
+      "note": "Overall product experience",
+      "churnedCustomers": 102,
+      "shareOfChurnersPct": 5.46
+    },
+    {
+      "churnReason": "Service dissatisfaction",
+      "reasonGroup": "Service or Support",
+      "note": "Overall service experience",
+      "churnedCustomers": 89,
+      "shareOfChurnersPct": 4.76
+    },
+    {
+      "churnReason": "Lack of self-service on Website",
+      "reasonGroup": "Service or Support",
+      "note": "Digital support gap",
+      "churnedCustomers": 88,
+      "shareOfChurnersPct": 4.71
+    },
+    {
+      "churnReason": "Limited range of services",
+      "reasonGroup": "Service or Support",
+      "note": "Service catalog gap",
+      "churnedCustomers": 44,
+      "shareOfChurnersPct": 2.35
+    },
+    {
+      "churnReason": "Poor expertise of phone support",
+      "reasonGroup": "Service or Support",
+      "note": "Support capability",
+      "churnedCustomers": 20,
+      "shareOfChurnersPct": 1.07
+    },
+    {
+      "churnReason": "Poor expertise of online support",
+      "reasonGroup": "Service or Support",
+      "note": "Support capability",
+      "churnedCustomers": 19,
+      "shareOfChurnersPct": 1.02
+    }
+  ]
+}
